@@ -1,0 +1,176 @@
+===============================================================================
+  QUICK FIX: "Forbidden" Error on https://zealotagriworks.com/
+===============================================================================
+
+PROBLEM:
+  Forbidden - You don't have permission to access this resource.
+
+CAUSE:
+  Server is pointing to Laravel root instead of the public/ directory.
+
+===============================================================================
+  METHOD 1: CHANGE DOCUMENT ROOT (RECOMMENDED - 2 MINUTES)
+===============================================================================
+
+STEPS:
+
+1. Login to cPanel
+
+2. Go to "Domains" section
+
+3. Find "zealotagriworks.com" → Click "Manage"
+
+4. Find "Document Root" field
+
+5. Add "/public" to the end of the path:
+   
+   BEFORE: /home/username/public_html/
+   AFTER:  /home/username/public_html/public/
+   
+   OR
+   
+   BEFORE: /home/username/zealotagriworks.com/
+   AFTER:  /home/username/zealotagriworks.com/public/
+
+6. Click "Save"
+
+7. Wait 2 minutes
+
+8. Visit: https://zealotagriworks.com/
+   ✅ Should now show Laravel login page!
+
+===============================================================================
+  METHOD 2: UPLOAD .HTACCESS FILE (IF METHOD 1 DOESN'T WORK)
+===============================================================================
+
+STEPS:
+
+1. In cPanel File Manager:
+   - Click "Settings" (top right)
+   - Check "Show Hidden Files (dotfiles)"
+   - Click Save
+
+2. Navigate to where you uploaded Laravel files
+   (where you see: app/, bootstrap/, config/, public/, etc.)
+
+3. Upload the .htaccess file from your project root to this location
+
+4. Verify .htaccess is uploaded at the SAME level as:
+   ✅ app/
+   ✅ artisan
+   ✅ bootstrap/
+   ✅ composer.json
+   ✅ public/
+
+5. Visit: https://zealotagriworks.com/
+   ✅ Should redirect to public/ and show Laravel app!
+
+===============================================================================
+  AFTER FIXING "FORBIDDEN" ERROR - REQUIRED STEPS
+===============================================================================
+
+1. SET FILE PERMISSIONS:
+   - Right-click "storage" folder → Permissions → 775 (Recursive)
+   - Right-click "bootstrap/cache" → Permissions → 775 (Recursive)
+
+2. CREATE STORAGE SYMLINK:
+   Option A: Upload force_storage_symlink.php to public/
+             Visit: https://zealotagriworks.com/force_storage_symlink.php
+             Delete the file after success
+   
+   Option B: Use terminal: php artisan storage:link
+
+3. VERIFY .ENV FILE:
+   - APP_URL=https://zealotagriworks.com
+   - APP_ENV=production
+   - APP_DEBUG=false
+   - Database credentials correct
+
+4. TEST:
+   ✅ Homepage loads
+   ✅ /login works
+   ✅ Can log in
+   ✅ CSS/JS load
+
+===============================================================================
+  VISUAL GUIDE
+===============================================================================
+
+CORRECT STRUCTURE (Method 1 - Document Root):
+  
+  /home/username/zealotagriworks.com/
+  ├── app/              ← Laravel files (secure, not accessible)
+  ├── bootstrap/
+  ├── config/
+  ├── database/
+  ├── resources/
+  ├── routes/
+  ├── storage/
+  ├── vendor/
+  ├── .env
+  ├── artisan
+  └── public/           ← DOCUMENT ROOT POINTS HERE
+      ├── index.php     ← Web entry point
+      ├── .htaccess
+      ├── css/
+      └── js/
+
+
+CORRECT STRUCTURE (Method 2 - .htaccess):
+
+  /home/username/public_html/    ← DOCUMENT ROOT
+  ├── .htaccess                  ← Redirects to /public/
+  ├── app/
+  ├── bootstrap/
+  ├── config/
+  ├── database/
+  ├── public/                    ← Gets accessed via redirect
+  │   ├── index.php
+  │   ├── .htaccess
+  │   ├── css/
+  │   └── js/
+  ├── resources/
+  ├── routes/
+  ├── storage/
+  ├── vendor/
+  ├── .env
+  └── artisan
+
+===============================================================================
+  TROUBLESHOOTING
+===============================================================================
+
+Still Getting "Forbidden"?
+  → Verify .htaccess files exist (enable "Show Hidden Files")
+  → Check file permissions (.htaccess = 644, directories = 755)
+  → Contact hosting to verify mod_rewrite is enabled
+
+Getting "500 Error"?
+  → Set storage/ permissions to 775 (recursive)
+  → Check storage/logs/laravel.log for errors
+  → Verify PHP version is 8.1+
+
+CSS/JS Not Loading?
+  → Verify APP_URL in .env matches your domain
+  → Clear browser cache (Ctrl+Shift+R)
+  → Upload public/build/ or public/css/ folders
+
+===============================================================================
+  SUCCESS CHECKLIST
+===============================================================================
+
+  [ ] No "Forbidden" error
+  [ ] Homepage loads
+  [ ] /login page works
+  [ ] CSS and JavaScript load
+  [ ] Images display
+  [ ] Can log in successfully
+  [ ] Dashboard loads
+  [ ] Navigation works
+
+===============================================================================
+
+For detailed instructions, see: ZEALOTAGRIWORKS_FORBIDDEN_ERROR_FIX.md
+
+Created: December 8, 2025
+For: https://zealotagriworks.com/

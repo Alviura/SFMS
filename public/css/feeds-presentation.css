@@ -1,0 +1,189 @@
+/**
+ * Feeds Presentation CSS
+ * Styles for the feeds presentation section
+ */
+
+/* Presentation container */
+.feeds-presentation {
+    margin-bottom: 30px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Presentation header */
+.feeds-presentation-header {
+    background-color: #28a745;
+    color: white;
+    padding: 15px 20px;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+.feeds-presentation-header h3 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+/* Carousel styles */
+.feeds-carousel {
+    padding: 20px;
+}
+
+.carousel-inner {
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.carousel-item {
+    min-height: 300px;
+    padding: 20px;
+    background-color: white;
+    border-radius: 6px;
+}
+
+.carousel-caption {
+    position: static;
+    padding: 15px;
+    color: #333;
+    text-align: center;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+    width: 5%;
+    opacity: 0.8;
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    height: 40px;
+    width: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.carousel-control-prev {
+    left: 10px;
+}
+
+.carousel-control-next {
+    right: 10px;
+}
+
+.carousel-indicators {
+    bottom: 0;
+}
+
+.carousel-indicators li {
+    background-color: #28a745;
+    opacity: 0.5;
+}
+
+.carousel-indicators .active {
+    opacity: 1;
+}
+
+/* Chart containers */
+.chart-container {
+    position: relative;
+    height: 250px;
+    margin-bottom: 20px;
+}
+
+/* Feed type distribution */
+.feed-type-distribution {
+    background-color: white;
+    border-radius: 6px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Nutritional value comparison */
+.nutritional-comparison {
+    background-color: white;
+    border-radius: 6px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Feed quantity and value */
+.feed-quantity-value {
+    background-color: white;
+    border-radius: 6px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Feed cards */
+.feed-card {
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.feed-card:hover {
+    transform: translateY(-5px);
+}
+
+.feed-card-header {
+    padding: 15px;
+    background-color: #28a745;
+    color: white;
+}
+
+.feed-card-body {
+    padding: 15px;
+    background-color: white;
+}
+
+.feed-card-footer {
+    padding: 10px 15px;
+    background-color: #f8f9fa;
+    border-top: 1px solid #e9ecef;
+}
+
+/* Feed stats */
+.feed-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.feed-stat-item {
+    flex: 1;
+    min-width: 150px;
+    padding: 15px;
+    background-color: white;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    text-align: center;
+}
+
+.feed-stat-value {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #28a745;
+    margin-bottom: 5px;
+}
+
+.feed-stat-label {
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .chart-container {
+        height: 200px;
+    }
+    
+    .feed-stat-item {
+        min-width: 120px;
+    }
+}

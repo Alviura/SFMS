@@ -1,0 +1,145 @@
+================================================================================
+⛔ DO NOT UPLOAD THESE FILES/FOLDERS TO PRODUCTION
+================================================================================
+
+IMPORTANT: The following files and folders should NOT be uploaded to your
+production server at zealotagriworks.com. They are development-only files.
+
+================================================================================
+📁 FOLDERS TO EXCLUDE
+================================================================================
+
+❌ node_modules/          (npm packages - too large, not needed)
+❌ .git/                  (version control - security risk)
+❌ tests/                 (unit tests - not needed in production)
+❌ .vscode/               (IDE settings)
+❌ .idea/                 (IDE settings)
+
+================================================================================
+📄 FILES TO EXCLUDE
+================================================================================
+
+❌ .env                           (your LOCAL environment file - has local DB credentials)
+❌ .env.example                   (example file - not needed)
+❌ .gitignore                     (git file - not needed)
+❌ .gitattributes                 (git file - not needed)
+❌ .editorconfig                  (editor config - not needed)
+❌ phpunit.xml                    (testing config - not needed)
+❌ package.json                   (npm config - not needed unless you rebuild assets)
+❌ package-lock.json              (npm lock file - not needed)
+❌ vite.config.js                 (build tool config - not needed)
+❌ README.md                      (project readme - optional)
+❌ database_export.sql            (your database export - will import separately)
+❌ export_database.bat            (database export script - Windows only)
+
+❌ All deployment guide files (keep locally for reference):
+   - ZEALOTAGRIWORKS_DEPLOYMENT_GUIDE.md
+   - QUICK_DEPLOYMENT_CHECKLIST.md
+   - DO_NOT_UPLOAD_TO_PRODUCTION.txt
+   - CPANEL_DEPLOYMENT_GUIDE.md
+   - PRODUCTION_FORBIDDEN_ERROR_FIX.md
+   - STORAGE_SYMLINK_FIX_INSTRUCTIONS.md
+   - DEPLOYMENT_SUCCESS_SUMMARY.md
+   - ROOT_DOMAIN_ACCESS_FIX.md
+   - UPLOAD_INSTRUCTIONS.txt
+   - etc.
+
+================================================================================
+✅ WHAT TO UPLOAD
+================================================================================
+
+✓ app/                    (application logic)
+✓ bootstrap/              (framework bootstrap)
+✓ config/                 (configuration files)
+✓ database/               (migrations, seeders, factories)
+✓ public/                 (web root - includes build/ with compiled assets)
+✓ resources/              (views, language files)
+✓ routes/                 (route definitions)
+✓ storage/                (logs, cache, uploads) - ensure proper structure
+✓ vendor/                 (Composer packages - MUST include this!)
+✓ .env.production         (rename to .env after upload and configure)
+✓ .htaccess.root          (optional - if using subfolder setup)
+✓ artisan                 (Laravel CLI tool)
+✓ composer.json           (dependency file - good to have)
+✓ composer.lock           (dependency lock file - good to have)
+✓ create_storage_link.php (helper script - DELETE after running)
+✓ clear_cache.php         (helper script - optional, for troubleshooting)
+
+================================================================================
+🔒 SECURITY NOTES
+================================================================================
+
+1. NEVER upload your local .env file - it contains local database credentials
+2. Always use .env.production, rename it to .env, and update with production values
+3. DELETE create_storage_link.php after running it once
+4. DELETE any temporary helper scripts after use
+5. Ensure .env has 644 permissions (not publicly readable)
+6. Never commit sensitive credentials to version control
+
+================================================================================
+💡 RECOMMENDED APPROACH
+================================================================================
+
+METHOD 1: Selective Upload (Smaller, Faster)
+--------------------------------------------
+1. Create a clean copy of your project
+2. Delete all excluded files/folders listed above
+3. Compress to ZIP
+4. Upload to cPanel
+
+METHOD 2: Full Upload, Then Clean (Safer)
+------------------------------------------
+1. Upload entire project as ZIP
+2. Extract on server
+3. Use cPanel File Manager to delete excluded files
+4. This ensures nothing important is missed
+
+METHOD 3: Use .gitignore as Reference (Best)
+---------------------------------------------
+1. Your .gitignore file already lists most files to exclude
+2. Upload everything EXCEPT what's in .gitignore
+3. Plus the additional exclusions listed above
+
+================================================================================
+⚠️ CRITICAL REMINDER
+================================================================================
+
+✓ DO upload vendor/ folder (Laravel dependencies)
+✓ DO upload public/build/ folder (compiled CSS/JS assets)
+✓ DO upload all storage/ subdirectories (app, framework, logs)
+✓ DO rename .env.production to .env AFTER upload
+✓ DO update .env with production database credentials
+✓ DO generate new APP_KEY for production
+✓ DO NOT upload node_modules/ (it's huge and unnecessary)
+✓ DO NOT upload your local .env file
+
+================================================================================
+📊 SIZE REFERENCE
+================================================================================
+
+Expected production upload size (approximate):
+- Without node_modules/: ~50-150 MB
+- With node_modules/: ~300-500 MB (DON'T UPLOAD THIS!)
+
+If your ZIP is over 200MB, you probably included node_modules/ by mistake.
+
+================================================================================
+✅ FINAL CHECK BEFORE UPLOAD
+================================================================================
+
+Before creating your production ZIP file, verify:
+
+[ ] node_modules/ folder is NOT included
+[ ] .git/ folder is NOT included
+[ ] .env file is NOT included (use .env.production instead)
+[ ] vendor/ folder IS included
+[ ] public/build/ folder IS included with manifest.json
+[ ] storage/ folder IS included with all subdirectories
+[ ] .env.production IS included (rename to .env after upload)
+[ ] create_storage_link.php IS included (delete after running)
+
+================================================================================
+
+Good luck with your deployment! 🚀
+
+For detailed instructions, see: ZEALOTAGRIWORKS_DEPLOYMENT_GUIDE.md

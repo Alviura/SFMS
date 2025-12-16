@@ -1,0 +1,7 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Redirect all requests to the pms/public directory
+    RewriteCond %{REQUEST_URI} !^/pms/public/
+    RewriteRule ^(.*)$ /pms/public/$1 [L,QSA]
+</IfModule>

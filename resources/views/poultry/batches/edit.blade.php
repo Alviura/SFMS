@@ -1,0 +1,1 @@
+@include('poultry.batches.create')

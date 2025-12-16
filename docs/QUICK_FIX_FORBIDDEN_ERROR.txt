@@ -1,0 +1,106 @@
+================================================================================
+KINGSMART FARM - QUICK FIX FOR "FORBIDDEN" ERROR
+Domain: https://pms.zealotagriworks.com/
+================================================================================
+
+PROBLEM:
+"Forbidden - You don't have permission to access this resource"
+
+SOLUTION:
+The web server needs to point to the "public" directory, not the root.
+
+================================================================================
+FASTEST FIX (Choose One):
+================================================================================
+
+METHOD 1: Upload Root .htaccess File (EASIEST)
+--------------------------------------------------------------------------------
+1. Upload the ".htaccess" file from your project ROOT to the server
+2. Place it in the SAME directory where you uploaded all Laravel files
+3. Enable "Show Hidden Files" in cPanel File Manager to see it
+4. Test: Visit https://pms.zealotagriworks.com/
+
+This file automatically redirects all requests to the public directory.
+
+
+METHOD 2: Change Document Root in cPanel (BEST)
+--------------------------------------------------------------------------------
+1. Log into cPanel
+2. Go to: Domains → Manage → pms.zealotagriworks.com
+3. Change Document Root to: /path/to/your/app/public
+   Example: /home/username/public_html/public
+4. Save and wait 1-2 minutes
+5. Test: Visit https://pms.zealotagriworks.com/
+
+
+METHOD 3: Move Files (If Methods 1 & 2 Don't Work)
+--------------------------------------------------------------------------------
+1. Move ALL files from "public" folder to web root
+2. Move ALL other Laravel files ONE LEVEL UP (outside web root)
+3. Edit index.php and update paths to point to vendor/autoload.php
+4. Test: Visit https://pms.zealotagriworks.com/
+
+================================================================================
+AFTER FIXING - DO THESE:
+================================================================================
+
+1. SET FILE PERMISSIONS:
+   - storage/          → 775 (recursively)
+   - bootstrap/cache/  → 775 (recursively)
+   - .env              → 644
+
+2. CREATE STORAGE SYMLINK:
+   Option A: Upload force_storage_symlink.php to public folder
+             Visit: https://pms.zealotagriworks.com/force_storage_symlink.php
+             Delete after use
+   
+   Option B: If terminal available: php artisan storage:link
+
+3. VERIFY .ENV FILE:
+   APP_ENV=production
+   APP_DEBUG=false
+   APP_URL=https://pms.zealotagriworks.com
+   [Check database credentials are correct]
+
+4. TEST:
+   - Homepage loads ✓
+   - Login works ✓
+   - Dashboard displays ✓
+   - No errors ✓
+
+================================================================================
+FILES YOU MUST UPLOAD:
+================================================================================
+✓ .htaccess (root - CRITICAL)
+✓ public/.htaccess (CRITICAL)
+✓ .env (configured)
+✓ app/ folder
+✓ bootstrap/ folder
+✓ config/ folder
+✓ database/ folder
+✓ public/ folder
+✓ resources/ folder
+✓ routes/ folder
+✓ storage/ folder structure
+✓ vendor/ folder (or run composer install)
+
+================================================================================
+STILL NOT WORKING?
+================================================================================
+
+Check:
+□ .htaccess files uploaded and visible
+□ mod_rewrite enabled (ask hosting support)
+□ PHP version is 8.1+ (check cPanel → Select PHP Version)
+□ File permissions correct (especially storage/ and bootstrap/cache/)
+□ .env file exists and has correct settings
+
+View Errors:
+- cPanel → Error Logs
+- storage/logs/laravel.log
+
+Contact hosting support if issues persist.
+
+================================================================================
+DETAILED GUIDE: See PRODUCTION_FORBIDDEN_ERROR_FIX.md
+================================================================================

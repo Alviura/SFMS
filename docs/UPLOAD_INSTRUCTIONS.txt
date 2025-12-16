@@ -1,0 +1,112 @@
+================================================================================
+URGENT FIX NEEDED - Upload This File to Fix "Forbidden" Error
+================================================================================
+
+PROBLEM:
+Your domain https://pms.zealotagriworks.com/ is pointing to the wrong directory.
+
+DIAGNOSIS:
+- Domain points to: /home/kingsmaa/public_html/
+- App is located at: /home/kingsmaa/public_html/pms/
+- Laravel needs:    /home/kingsmaa/public_html/pms/public/
+
+================================================================================
+QUICKEST FIX - OPTION 1: Change Document Root (RECOMMENDED)
+================================================================================
+
+1. Log into cPanel
+2. Go to: "Domains" or "Subdomains"
+3. Find: pms.zealotagriworks.com
+4. Click: "Manage" or "Edit"
+5. Change Document Root to: /home/kingsmaa/public_html/pms/public
+6. Save and wait 1-2 minutes
+7. Test: Visit https://pms.zealotagriworks.com/
+
+DONE! This is the best solution.
+
+================================================================================
+ALTERNATIVE FIX - OPTION 2: Upload .htaccess File
+================================================================================
+
+If you can't change the document root, upload a .htaccess file:
+
+STEP 1: Open cPanel File Manager
+STEP 2: Navigate to: /home/kingsmaa/public_html/
+STEP 3: Check if .htaccess file exists
+        - Enable "Show Hidden Files" in File Manager settings (top right)
+        
+STEP 4: Create or Edit .htaccess file:
+        - If it exists: Edit it
+        - If not: Create New File → Name it: .htaccess
+
+STEP 5: Add this content (or copy from htaccess_for_web_root.txt):
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Redirect all requests to the pms/public directory
+    RewriteCond %{REQUEST_URI} !^/pms/public/
+    RewriteRule ^(.*)$ /pms/public/$1 [L,QSA]
+</IfModule>
+
+STEP 6: Save the file
+STEP 7: Set permissions to 644 (right-click → Permissions → 644)
+STEP 8: Test: Visit https://pms.zealotagriworks.com/
+
+================================================================================
+EMERGENCY FALLBACK - OPTION 3: PHP Redirect
+================================================================================
+
+If .htaccess doesn't work:
+
+STEP 1: Open cPanel File Manager
+STEP 2: Navigate to: /home/kingsmaa/public_html/
+STEP 3: Create New File: index.php
+STEP 4: Add this content:
+
+<?php
+header('Location: /pms/public/');
+exit;
+?>
+
+STEP 5: Save and test: https://pms.zealotagriworks.com/
+
+================================================================================
+VERIFICATION TEST
+================================================================================
+
+Before fixing, try this URL:
+https://pms.zealotagriworks.com/pms/public/
+
+If this works → Your app is fine, just needs redirect (use Option 2 or 3)
+If this fails → Use Option 1 (change document root)
+
+================================================================================
+AFTER THE FIX
+================================================================================
+
+Once working:
+1. Test login functionality
+2. Delete: /public_html/pms/public/force_storage_symlink.php (SECURITY!)
+3. Verify all features work
+
+================================================================================
+FILES IN THIS PROJECT
+================================================================================
+
+- htaccess_for_web_root.txt  → Content for the .htaccess file
+- ROOT_DOMAIN_ACCESS_FIX.md  → Detailed explanation
+- This file                   → Quick instructions
+
+================================================================================
+NEED HELP?
+================================================================================
+
+If still not working after trying all options:
+1. Check cPanel Error Logs
+2. Contact your hosting provider
+3. Share screenshot of:
+   - cPanel Domains page (showing document root)
+   - File Manager structure
+
+================================================================================
